@@ -238,12 +238,12 @@ end match_from
 // no storage to point into, so it is handed a byte of this frame's instead: `str == end`, and
 // nothing is read.
 private struct Subject
-    lo: *u8
-    hi: *u8
+    lo: *const u8
+    hi: *const u8
 
-    at(self, offset: usize) -> *u8 = ptr_cast(usize(self.lo) + offset)
+    at(self, offset: usize) -> *const u8 = ptr_cast(usize(self.lo) + offset)
 
-private subject_of(b: []const u8, spare: *u8) -> Subject
+private subject_of(b: []const u8, spare: *const u8) -> Subject
     if b.len == 0 then return Subject(spare, spare)
 
     val lo = as_ptr(b)

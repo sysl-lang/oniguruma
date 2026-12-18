@@ -110,7 +110,7 @@ extern "onig_version" version() -> *u8
 // ## Compiling
 
 @needs(heap)
-extern "onig_new" new(reg: **Pattern, pattern: *u8, pattern_end: *u8, option: u32, enc: *Encoding, syntax: *Syntax, einfo: *ErrorInfo) -> i32
+extern "onig_new" new(reg: **Pattern, pattern: *const u8, pattern_end: *const u8, option: u32, enc: *Encoding, syntax: *Syntax, einfo: *ErrorInfo) -> i32
 
 extern "onig_free" free(reg: *Pattern)
 
@@ -118,7 +118,7 @@ extern "onig_number_of_captures" number_of_captures(reg: *Pattern) -> i32
 
 // Every group number a name was given — more than one where the pattern declared the name twice.
 // `nums` is pointed at storage the pattern owns.
-extern "onig_name_to_group_numbers" name_to_group_numbers(reg: *Pattern, name: *u8, name_end: *u8, nums: **i32) -> i32
+extern "onig_name_to_group_numbers" name_to_group_numbers(reg: *Pattern, name: *const u8, name_end: *const u8, nums: **i32) -> i32
 
 // The sentence for a code. **Variadic in C**: a code that quotes part of the pattern takes the
 // `ErrorInfo` `onig_new` filled in as its third argument, and the others ignore it.
@@ -134,10 +134,10 @@ extern "onig_region_free" region_free(region: *Region, free_self: i32)
 
 // The leftmost match starting in `[start, range)`, written into `region`. Answers the byte offset it
 // starts at, `MISMATCH`, or a negative error code.
-extern "onig_search_with_param" search_with_param(reg: *Pattern, str: *u8, end: *u8, start: *u8, range: *u8, region: *Region, option: u32, mp: *MatchParam) -> i32
+extern "onig_search_with_param" search_with_param(reg: *Pattern, str: *const u8, end: *const u8, start: *const u8, range: *const u8, region: *Region, option: u32, mp: *MatchParam) -> i32
 
 // A match starting at exactly `at`. Answers the length of the match, `MISMATCH`, or an error code.
-extern "onig_match_with_param" match_with_param(reg: *Pattern, str: *u8, end: *u8, at: *u8, region: *Region, option: u32, mp: *MatchParam) -> i32
+extern "onig_match_with_param" match_with_param(reg: *Pattern, str: *const u8, end: *const u8, at: *const u8, region: *Region, option: u32, mp: *MatchParam) -> i32
 
 @needs(heap)
 extern "onig_new_match_param" new_match_param() -> *MatchParam
@@ -166,4 +166,4 @@ extern "onig_regset_get_region" regset_get_region(set: *RegSet, at: i32) -> *Reg
 // The leftmost position at which any pattern matches, and at that position the lowest-numbered
 // pattern that does (`REGSET_POSITION_LEAD`). Answers the pattern's index and writes the position to
 // `rmatch_pos`; `MISMATCH` or an error code otherwise. `mps` holds one match parameter per pattern.
-extern "onig_regset_search_with_param" regset_search_with_param(set: *RegSet, str: *u8, end: *u8, start: *u8, range: *u8, lead: i32, option: u32, mps: **MatchParam, rmatch_pos: *i32) -> i32
+extern "onig_regset_search_with_param" regset_search_with_param(set: *RegSet, str: *const u8, end: *const u8, start: *const u8, range: *const u8, lead: i32, option: u32, mps: **MatchParam, rmatch_pos: *i32) -> i32
